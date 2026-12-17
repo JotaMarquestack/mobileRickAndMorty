@@ -27,19 +27,17 @@ jobs:
       - name: Save generated lockfile
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          if [ -f package-lock.json ]; then
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] && [ -f package-lock.json ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add package-lock.json
             if ! git diff --cached --quiet; then
               git commit -m "Adiciona package-lock.json"
-              git fetch origin main
-              if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
-                git push origin HEAD:main
-              else
-                echo "O branch main avançou; o lockfile deve ser gerado no próximo build."
-              fi
+              git push origin HEAD:main
             fi
+          else
+            echo "O branch main avançou ou o lockfile não foi gerado; sem commit automático."
           fi
       - name: Build web and mobile bundle
         run: npm run build
