@@ -7,9 +7,6 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 concurrency:
   group: build-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -20,28 +17,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          persist-credentials: true
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22.16.0
-      - name: Install dependencies
-        run: npm install
-      - name: Save generated lockfile
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          git fetch origin main
-          if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] && [ -f package-lock.json ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            if ! git diff --cached --quiet; then
-              git commit -m "Adiciona package-lock.json"
-              git push origin HEAD:main
-            fi
-          else
-            echo "O branch main avançou ou o lockfile não foi gerado; sem commit automático."
-          fi
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
       - name: Build web and mobile bundle
         run: npm run build
