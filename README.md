@@ -137,12 +137,16 @@ As requisições HTTP são feitas pelo `HttpClient` do Angular e as respostas s�
 
 ```text
 mobileRickAndMorty/
+├── .github/workflows/build.yml
+├── .gitignore
+├── .nvmrc
 ├── LICENSE
 ├── README.md
-├── .gitignore
 ├── angular.json
 ├── capacitor.config.ts
+├── package-lock.json
 ├── package.json
+├── public/
 ├── tsconfig.json
 ├── tsconfig.app.json
 └── src/
@@ -163,7 +167,7 @@ mobileRickAndMorty/
 
 ## Validação automática
 
-O repositório possui uma rotina GitHub Actions em `.github/workflows/build.yml`, que instala as dependências e executa a compilação Angular em ambiente Linux com Node.js 22.16.0. Consulte a aba **Actions** do GitHub para ver o resultado de cada execução.
+O repositório possui uma rotina GitHub Actions em `.github/workflows/build.yml`, que instala as dependências com `npm ci` e executa a compilação Angular em ambiente Linux com Node.js 22.16.0. Consulte a aba **Actions** do GitHub para ver o resultado de cada execução.
 
 ## Licença
 
