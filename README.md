@@ -37,8 +37,8 @@ Aplicação móvel híbrida individual para consulta de personagens e episódios
 
 | Tecnologia | Versão utilizada |
 | --- | --- |
-| Node.js | 22.x (mínimo 22.12 para Angular 21) |
-| npm | 10 ou superior |
+| Node.js | 22.16.0 |
+| npm | 10.9.2 ou superior |
 | Angular | 21.2.27 |
 | Ionic Framework / Ionic Angular | 9.1.0 |
 | TypeScript | 5.9.x |
@@ -46,7 +46,7 @@ Aplicação móvel híbrida individual para consulta de personagens e episódios
 | Capacitor | 8.x |
 | ionicons | 8.x |
 
-As versões exatas das dependências Angular estão fixadas no `package.json`. O gerenciador de pacotes utilizado é o npm.
+As versões exatas das dependências estão registradas no `package.json` e no `package-lock.json`. O gerenciador de pacotes utilizado é o npm.
 
 ## Requisitos de ambiente
 
@@ -76,10 +76,10 @@ Abra um terminal e execute:
 ```bash
 git clone https://github.com/JotaMarquestack/mobileRickAndMorty.git
 cd mobileRickAndMorty
-npm install
+npm ci
 ```
 
-O endereço acima corresponde à conta GitHub do aluno e ao nome de repositório solicitado na atividade. O comando `npm install` instala as dependências declaradas no `package.json`.
+O endereço acima corresponde à conta GitHub do aluno e ao nome de repositório solicitado na atividade. O comando `npm ci` instala as versões exatas registradas no `package-lock.json`, garantindo uma instalação reproduzível.
 
 ## Executar no navegador
 
@@ -99,7 +99,7 @@ Execute:
 npm run build
 ```
 
-A compilação de produção é gerada no diretório `www/browser`, configurado como diretório web do Capacitor.
+A compilação de produção é gerada no diretório `www/browser`, configurado como diretório web do Capacitor. O workflow do GitHub Actions também executa `npm install` e `npm run build` em cada envio para a branch principal.
 
 ## Preparar e executar no Android
 
@@ -160,6 +160,10 @@ mobileRickAndMorty/
             └── episodes/
                 └── episodes.page.ts
 ```
+
+## Validação automática
+
+O repositório possui uma rotina GitHub Actions em `.github/workflows/build.yml`, que instala as dependências e executa a compilação Angular em ambiente Linux com Node.js 22.16.0. Consulte a aba **Actions** do GitHub para ver o resultado de cada execução.
 
 ## Licença
 
