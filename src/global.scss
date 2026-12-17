@@ -14,7 +14,7 @@ body { margin: 0; background: #0b1412; color: #edf4ed; }
 .shell-header { border-bottom: 1px solid #263b2d; }
 .shell-header ion-toolbar { --background: #0d1916; --color: #edf4ed; --min-height: 72px; padding: 0 max(16px, calc((100vw - 1120px)/2)); }
 .brand { display:flex; align-items:center; gap:12px; }
-.brand-mark { display:grid; place-items:center; width:42px; height:42px; border:1px solid #b8e85b; border-radius:12px; color:#b8e85b; font-weight:900; }
+.brand-mark { white-space:nowrap; display:grid; place-items:center; width:42px; height:42px; border:1px solid #b8e85b; border-radius:12px; color:#b8e85b; font-weight:900; }
 .brand-mark span { color:#edf4ed; }
 .brand-copy { display:flex; flex-direction:column; gap:4px; }
 .brand-copy strong { font-size:10px; letter-spacing:1.5px; }
@@ -39,7 +39,7 @@ h1 span { color:#b8e85b; }
 .filter-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:12px; margin-top:18px; }
 .episode-filter-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
 .filter-grid label,.episode-filter-grid label { display:flex; flex-direction:column; gap:6px; min-width:0; }
-ion-searchbar,ion-select,ion-input { --background:#0b1713; --color:#edf4ed; --placeholder-color:#718579; --border-radius:8px; min-height:42px; border:1px solid #293d32; border-radius:8px; font-size:11px; }
+ion-searchbar,ion-select,ion-input { --background:#0b1713; --color:#edf4ed; --placeholder-color:#b2c1b7; --placeholder-opacity:1; --border-radius:8px; min-height:42px; border:1px solid #293d32; border-radius:8px; font-size:11px; }
 .filter-footnote { color:#819589; font-size:9px; }
 .results-section { margin-top:32px; }
 .results-heading { margin-bottom:15px; }
