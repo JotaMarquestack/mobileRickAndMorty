@@ -1,11 +1,16 @@
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
-import { IonicModule } from '@ionic/angular';
+import {
+  IonApp, IonHeader, IonToolbar, IonButtons, IonButton, IonIcon, IonContent, IonFooter
+} from '@ionic/angular';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [IonicModule, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [
+    IonApp, IonHeader, IonToolbar, IonButtons, IonButton, IonIcon, IonContent, IonFooter,
+    RouterLink, RouterLinkActive, RouterOutlet
+  ],
   template: `
     <ion-app>
       <ion-header class="shell-header">
