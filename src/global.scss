@@ -1,0 +1,81 @@
+@import '@ionic/angular/css/core.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/flex-utils.css';
+:root {
+  --ion-font-family: Inter, system-ui, sans-serif; --ion-background-color: #0b1412;
+  --ion-text-color: #edf4ed; --ion-color-primary: #b8e85b; --ion-color-primary-contrast: #111a0c;
+  --ion-toolbar-background: #0d1916; --ion-item-background: #101d19; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1412; color: #edf4ed; }
+.shell-header { border-bottom: 1px solid #263b2d; }
+.shell-header ion-toolbar { --background: #0d1916; --color: #edf4ed; --min-height: 72px; padding: 0 max(16px, calc((100vw - 1120px)/2)); }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-mark { display:grid; place-items:center; width:42px; height:42px; border:1px solid #b8e85b; border-radius:12px; color:#b8e85b; font-weight:900; }
+.brand-mark span { color:#edf4ed; }
+.brand-copy { display:flex; flex-direction:column; gap:4px; }
+.brand-copy strong { font-size:10px; letter-spacing:1.5px; }
+.brand-copy small { color:#82958b; font-size:8px; letter-spacing:1px; }
+.main-nav ion-button { --color:#8da095; font-size:11px; }
+.main-nav .nav-active { --color:#c9f17a; }
+.shell-content { --background:#0b1412; }
+.shell-footer { display:flex; justify-content:space-between; gap:12px; padding:12px max(18px, calc((100vw - 1120px)/2)); background:#0d1916; color:#82958b; font-size:9px; }
+.page-wrap { width:min(1120px, calc(100% - 36px)); margin:auto; padding:44px 0 64px; }
+.page-intro { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:28px; }
+.eyebrow { color:#a7c28e; font-size:9px; letter-spacing:1.5px; }
+h1 { margin:0; color:#f1f6ef; font-size:clamp(40px, 7vw, 64px); letter-spacing:-3px; }
+h1 span { color:#b8e85b; }
+.intro-copy { max-width:520px; color:#9aada2; font-size:13px; line-height:1.6; }
+.record-count { display:flex; flex-direction:column; align-items:end; }
+.record-count strong { color:#b8e85b; font-size:28px; }
+.record-count span,.filter-grid label>span,.episode-filter-grid label>span { color:#819589; font-size:8px; letter-spacing:1px; }
+.filter-panel,.character-card,.episode-card { background:#101d19; border:1px solid #293d32; border-radius:12px; }
+.filter-panel { padding:20px; }
+.filter-heading,.results-heading { display:flex; justify-content:space-between; align-items:center; gap:10px; color:#dce8dc; font-size:10px; letter-spacing:1px; }
+.clear-button { border:0; background:none; color:#9aada2; cursor:pointer; font-size:9px; }
+.filter-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:12px; margin-top:18px; }
+.episode-filter-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+.filter-grid label,.episode-filter-grid label { display:flex; flex-direction:column; gap:6px; min-width:0; }
+ion-searchbar,ion-select,ion-input { --background:#0b1713; --color:#edf4ed; --placeholder-color:#718579; --border-radius:8px; min-height:42px; border:1px solid #293d32; border-radius:8px; font-size:11px; }
+.filter-footnote { color:#819589; font-size:9px; }
+.results-section { margin-top:32px; }
+.results-heading { margin-bottom:15px; }
+.results-heading span { color:#819589; font-size:9px; }
+.character-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.character-card { display:flex; overflow:hidden; min-width:0; }
+.character-card img { width:112px; min-height:146px; object-fit:cover; }
+.character-info { display:flex; flex:1; min-width:0; flex-direction:column; gap:4px; padding:12px; }
+.character-info h2,.episode-info h2 { margin:0; color:#f1f6ef; font-size:13px; }
+.character-info p,.episode-info p { margin:2px 0 6px; color:#91a398; font-size:10px; }
+.character-info small,.episode-info small { margin-top:4px; color:#72877b; font-size:7px; letter-spacing:1px; }
+.character-info strong { overflow:hidden; color:#c3d0c3; font-size:9px; font-weight:500; text-overflow:ellipsis; white-space:nowrap; }
+.episode-list { display:flex; flex-direction:column; gap:9px; }
+.episode-card { display:flex; align-items:center; gap:16px; padding:14px 18px; }
+.episode-code { display:flex; flex:0 0 78px; flex-direction:column; align-items:center; gap:5px; padding:10px 4px; border:1px solid #526c39; border-radius:8px; color:#b8e85b; font-size:10px; }
+.episode-code span { color:#9eb18e; font-size:7px; }
+.episode-info { flex:1; min-width:0; }
+.episode-id { color:#72877b; font-size:9px; }
+.status-panel { display:flex; min-height:190px; flex-direction:column; align-items:center; justify-content:center; gap:10px; border:1px dashed #33493b; border-radius:12px; color:#c5d2c6; text-align:center; }
+.status-panel span,.inline-loading { color:#91a398; font-size:11px; }
+.status-panel ion-spinner { color:#b8e85b; }
+.status-panel ion-button,.load-more { --border-color:#647f43; --color:#c8ed82; font-size:10px; }
+.inline-loading { display:flex; justify-content:center; align-items:center; gap:9px; padding:16px; }
+.end-message { color:#819589; font-size:9px; text-align:center; letter-spacing:1px; }
+.inline-error { color:#e99b8e; font-size:10px; text-align:center; }
+.inline-error button { border:0; background:transparent; color:#c5eb7a; text-decoration:underline; }
+@media(max-width:900px) { .character-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .filter-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) {
+  .shell-header ion-toolbar { padding:0 8px; --min-height:64px; }
+  .brand { gap:7px; }.brand-mark { width:35px;height:35px; }.brand-copy strong { font-size:8px; }
+  .main-nav ion-button { --padding-start:5px; --padding-end:5px; font-size:9px; }
+  .shell-footer { flex-direction:column; gap:5px; }
+  .page-wrap { width:calc(100% - 28px); padding:30px 0 44px; }
+  .page-intro { align-items:flex-start; }.record-count { display:none; }
+  .filter-panel { padding:14px; }.filter-grid,.episode-filter-grid { grid-template-columns:1fr 1fr; gap:10px; }
+  .filter-grid .search-field,.episode-filter-grid label:first-child { grid-column:1 / -1; }
+  .character-grid { grid-template-columns:1fr; }.character-card img { width:110px; }
+  .episode-card { gap:10px; padding:11px; }.episode-code { flex-basis:64px; }
+}
