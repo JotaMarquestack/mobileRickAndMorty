@@ -7,17 +7,39 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22.16.0
       - name: Install dependencies
         run: npm install
+      - name: Save generated lockfile
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if [ -f package-lock.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add package-lock.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Adiciona package-lock.json"
+              git fetch origin main
+              if [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ]; then
+                git push origin HEAD:main
+              else
+                echo "O branch main avançou; o lockfile deve ser gerado no próximo build."
+              fi
+            fi
+          fi
       - name: Build web and mobile bundle
         run: npm run build
